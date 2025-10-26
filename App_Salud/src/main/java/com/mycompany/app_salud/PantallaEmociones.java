@@ -286,12 +286,8 @@ public class PantallaEmociones extends javax.swing.JFrame {
         tituloHistorial.setHorizontalAlignment(SwingConstants.CENTER);
 
         modeloLista = new DefaultListModel<>();
-
-        modeloLista.addElement("17/10/2025 - Feliz (8/10)");
-        modeloLista.addElement("16/10/2025 - Tranquilo (6/10)");
-        modeloLista.addElement("15/10/2025 - Enamorado (9/10)");
-        modeloLista.addElement("14/10/2025 - Triste (4/10)");
-        modeloLista.addElement("13/10/2025 - Preocupado (7/10)");
+        
+        cargarRegistrosDesdeExcel();
 
         JList<String> listaHistorial = new JList<>(modeloLista);
         listaHistorial.setFont(new Font("Arial", Font.PLAIN, 14));
@@ -352,6 +348,8 @@ public class PantallaEmociones extends javax.swing.JFrame {
                 DatosCompartidos.ultimaEmocion = emocionSeleccionada;
                 DatosCompartidos.ultimaIntensidad = intensidad;
                 DatosCompartidos.rutaImagenEmocion = mapaImagenesEmociones.get(emocionSeleccionada);
+                
+                Excel.guardarEmocion(emocionSeleccionada, intensidad, DatosCompartidos.rutaImagenEmocion);
 
             }
         });
@@ -444,6 +442,14 @@ public class PantallaEmociones extends javax.swing.JFrame {
         p.setPreferredSize(new Dimension(w, h));
         return p;
     }
+   
+   private void cargarRegistrosDesdeExcel() {
+    java.util.List<String> registros = Excel.obtenerRegistrosEmociones();
+    
+    for (int i = registros.size() - 1; i >= 0; i--) {
+        modeloLista.addElement(registros.get(i));
+    }
+}
    
    //https://flyingjxswithjava.blogspot.com/2017/10/java-resize-font-size-automatically.html#:~:text=size%20of%20the%20text%20on%20the%20label%20to%20change
    

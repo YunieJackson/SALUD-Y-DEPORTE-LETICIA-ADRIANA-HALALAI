@@ -11,6 +11,7 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
+import java.io.File;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -20,6 +21,9 @@ import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 /**
  *
@@ -32,7 +36,7 @@ public class PantallaPrincipalAppSalud extends javax.swing.JFrame {
     private ImagenCuadrada panel3Imagen;   
     private ImagenCuadrada panel4Imagen;   
     private JLabel ultimaEmocion;          
-    private JLabel ultimaActividad; 
+    private JLabel ultimaActividad;
 
     /**
      * Creates new form PantallaPrincipalAppSalud
@@ -295,7 +299,22 @@ public class PantallaPrincipalAppSalud extends javax.swing.JFrame {
                 JOptionPane.INFORMATION_MESSAGE
             );
         });
+        
+        JMenu menuReportes = new JMenu("Reportes");
 
+        JMenuItem itemVerEmociones = new JMenuItem("Ver registros de emociones");
+        itemVerEmociones.addActionListener(e -> {
+            Excel.leerEmociones();
+        });
+
+        JMenuItem itemVerActividades = new JMenuItem("Ver registros de actividades");
+        itemVerActividades.addActionListener(e -> {
+            Excel.leerActividades();
+        });
+
+        menuReportes.add(itemVerEmociones);
+        menuReportes.add(itemVerActividades);
+        menuBar.add(menuReportes);
         info.add(informacion); 
         menuBar.add(menu); 
         menuBar.add(info);
@@ -312,6 +331,10 @@ public class PantallaPrincipalAppSalud extends javax.swing.JFrame {
         p.setPreferredSize(new Dimension(w, h));
         return p;
     }
+   
+   private static boolean verificarArchivoExistente(String nombreArchivo){
+       return new File(nombreArchivo).exists();
+   }
    
    //https://flyingjxswithjava.blogspot.com/2017/10/java-resize-font-size-automatically.html#:~:text=size%20of%20the%20text%20on%20the%20label%20to%20change
    

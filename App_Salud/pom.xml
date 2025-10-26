@@ -10,4 +10,17 @@
         <maven.compiler.release>24</maven.compiler.release>
         <exec.mainClass>com.mycompany.app_salud.App_Salud</exec.mainClass>
     </properties>
+    
+    <dependencies>
+    <dependency>
+        <groupId>org.apache.poi</groupId>
+        <artifactId>poi</artifactId>
+        <version>4.1.2</version> <!-- Reemplaza con la versión más reciente -->
+        </dependency>
+        <dependency>
+        <groupId>org.apache.poi</groupId>
+        <artifactId>poi-ooxml</artifactId>
+        <version>4.1.2</version> <!-- Reemplaza con la versión más reciente -->
+        </dependency>
+    </dependencies>
 </project>
